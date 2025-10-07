@@ -36,13 +36,14 @@ int main(){
         }
         printf("\n----------\n");
     
-
-        for(int l=0; l < numLinhas; l++){
-            for(int c = 0; c < numColunas; c++){
-                if(mapa[l][c] == -1){
+        /*A parte anterior definia em que lugares as bommbas ficariam
+        Essa agora lê as bombas em volta dos espaçoes vazios e fala quantas há*/
+        for(int l=0; l < numLinhas; l++){ //Lê a linha
+            for(int c = 0; c < numColunas; c++){ //Lê a coluna
+                if(mapa[l][c] == -1){ //Caso o espaço analisado seja uma boma -> Pula a analise
                     continue;
                 }
-                int bombas = 0;
+                int bombas = 0; //Define a Variável de bombas - Ela some ao próximo espaço
                 for(int ll = l-1; ll <= l+1; ll++){
                     if(ll < 0 || ll >= numLinhas){
                         continue;
